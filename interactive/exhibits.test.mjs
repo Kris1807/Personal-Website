@@ -16,6 +16,7 @@ describe("museum collection", () => {
       name === "Cinema Ticketing Website" ? "Film-Hub" : name
     ))));
     expect(titles("projects")[0]).toBe("Roster Lab App");
+    expect(titles("projects")).not.toContain("DoCompare");
     expect(titles("skills")).toEqual(expect.arrayContaining(resume.experience.map(({ role }) => role)));
     expect(titles("skills")).not.toContain("Full-stack engineering");
     expect(rooms.skills.exhibits.some(({ label }) => label === "Roster Lab App")).toBe(false);
@@ -32,6 +33,18 @@ describe("museum collection", () => {
     expect(titles("education")).not.toContain("Relevant Coursework & Credentials");
     expect(titles("education")).toContain("Master’s thesis");
     expect(rooms.honors.exhibits.map(({ description }) => description)).toEqual(expect.arrayContaining(resume.honors));
+  });
+
+  it("puts the two walkthroughs in their corresponding project exhibits", async () => {
+    const recordings = rooms.projects.exhibits.filter(({ recording }) => recording);
+    expect(recordings.map(({ title, recording }) => [title, recording.src])).toEqual([
+      ["CNN Project", "assets/museum/cnn-demo.mp4"],
+      ["Patient Record App", "assets/museum/patient-record-app-demo.mp4"],
+    ]);
+    for (const { title, recording } of recordings) {
+      expect(recording.title).toBe(`${title} walkthrough`);
+      await access(resolve(recording.src));
+    }
   });
 
   it("hangs every exhibit with a matching index and keeps the large collections spread across three walls", () => {

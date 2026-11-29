@@ -120,16 +120,6 @@ export const sourceCatalog = [
     last_verified: "2026-09-28"
   },
   {
-    id: "source-portfolio-project-docompare",
-    type: "portfolio",
-    label_en: "Portfolio — DoCompare",
-    label_he: "תיק העבודות — DoCompare",
-    section_en: "Projects",
-    section_he: "פרויקטים",
-    url: "projects.html#project-docompare",
-    last_verified: "2026-07-20"
-  },
-  {
     id: "source-portfolio-project-cnn",
     type: "portfolio",
     label_en: "Portfolio — CNN Project",

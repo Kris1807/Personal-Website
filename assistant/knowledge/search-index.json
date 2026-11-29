@@ -2440,80 +2440,6 @@
       "priority": 20
     },
     {
-      "id": "fact-portfolio-project-docompare",
-      "subject": "portfolio-project-docompare",
-      "category": "projects",
-      "intents": [
-        "projects",
-        "overview"
-      ],
-      "aliases": [
-        "DoCompare",
-        "DoCompare",
-        "Do Compare"
-      ],
-      "keywords_en": [
-        "DoCompare",
-        "documents",
-        "comparison",
-        "PDF",
-        "DOCX",
-        "protected access"
-      ],
-      "keywords_he": [
-        "DoCompare",
-        "מסמכים",
-        "השוואה",
-        "PDF",
-        "DOCX",
-        "גישה מוגנת"
-      ],
-      "answer_en": "DoCompare is a document-intelligence product for side-by-side document comparison. The portfolio describes support for PDF, DOCX, TXT, and Markdown uploads, protected access, downloadable reports, and quote-level difference review.",
-      "answer_he": "DoCompare הוא מוצר לעולמות הבינה התיעודית להשוואת מסמכים זה לצד זה. תיק העבודות מתאר תמיכה בהעלאת PDF, DOCX, TXT ו-Markdown, גישה מוגנת, דוחות להורדה ובדיקת הבדלים ברמת ציטוט.",
-      "source_ids": [
-        "source-portfolio-project-docompare"
-      ],
-      "priority": 0
-    },
-    {
-      "id": "fact-portfolio-project-docompare-technologies",
-      "subject": "portfolio-project-docompare",
-      "category": "projects",
-      "intents": [
-        "technologies"
-      ],
-      "aliases": [
-        "DoCompare",
-        "DoCompare",
-        "Do Compare"
-      ],
-      "keywords_en": [
-        "technology",
-        "technologies",
-        "tech",
-        "stack",
-        "built with",
-        "Next.js",
-        "Supabase",
-        "File processing"
-      ],
-      "keywords_he": [
-        "טכנולוגיה",
-        "טכנולוגיות",
-        "סטאק",
-        "נבנה עם",
-        "Next.js",
-        "Supabase",
-        "File processing"
-      ],
-      "answer_en": "DoCompare uses Next.js, Supabase, File processing.",
-      "answer_he": "DoCompare נבנה עם Next.js, Supabase, File processing.",
-      "source_ids": [
-        "source-portfolio-project-docompare"
-      ],
-      "priority": 20
-    },
-    {
       "id": "fact-portfolio-project-cnn",
       "subject": "portfolio-project-cnn",
       "category": "projects",
@@ -3404,16 +3330,6 @@
       "section_he": "Backend, אימות ותהליך הזמנות",
       "url": "https://github.com/rpmeyer3/film-hub",
       "last_verified": "2026-09-28"
-    },
-    {
-      "id": "source-portfolio-project-docompare",
-      "type": "portfolio",
-      "label_en": "Portfolio — DoCompare",
-      "label_he": "תיק העבודות — DoCompare",
-      "section_en": "Projects",
-      "section_he": "פרויקטים",
-      "url": "projects.html#project-docompare",
-      "last_verified": "2026-07-20"
     },
     {
       "id": "source-portfolio-project-cnn",

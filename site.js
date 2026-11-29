@@ -75,7 +75,6 @@ const sourceAnchorIds = {
     "roster-lab-app": "project-roster-lab-app",
     "patient-record-app": "project-patient-record-app",
     "cinema-ticketing-website": "project-cinema-ticketing-website",
-    docompare: "project-docompare",
     "cnn-project": "project-cnn-project",
     "personal-profile-website": "project-personal-profile-website"
   },

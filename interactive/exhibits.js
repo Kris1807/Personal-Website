@@ -1,5 +1,9 @@
 const cvLink = (chapter, label) => ({ label, url: `../#portfolio-${chapter}` });
 const photoByName = (photos, fileName) => photos.find((photo) => photo.src.endsWith(`/${fileName}`));
+const projectRecordings = new Map([
+  ["CNN Project", { title: "CNN Project walkthrough", src: "assets/museum/cnn-demo.mp4" }],
+  ["Patient Record App", { title: "Patient Record App walkthrough", src: "assets/museum/patient-record-app-demo.mp4" }],
+]);
 
 function projectExhibits(projects) {
   const priority = ["Roster Lab App", "CNN Project", "Patient Record App"];
@@ -18,6 +22,7 @@ function projectExhibits(projects) {
     tags: item.stack,
     links: [...(item.links || []), cvLink("projects", "Portfolio case studies")],
     awaitingRecording: item.name === priority[0],
+    recording: projectRecordings.get(item.name),
   }));
 }
 

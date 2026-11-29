@@ -205,24 +205,6 @@ const portfolioResumeData = {
       ],
     },
     {
-      name: "DoCompare",
-      category: "Document intelligence",
-      role: "Product developer",
-      summary:
-        "Side-by-side document comparison app for reviewing legal-style text differences with protected access and downloadable outputs.",
-      highlights: [
-        "Supports PDF, DOCX, TXT, and Markdown uploads with Supabase-backed storage workflows.",
-        "Includes quoted-difference review, per-user protected access, and downloadable comparison reports.",
-      ],
-      stack: ["Next.js", "Supabase", "File processing"],
-      links: [
-        {
-          label: "Live product",
-          url: "https://do-compare-879rlbsk4-kris-projects-c44a0f3c.vercel.app/",
-        },
-      ],
-    },
-    {
       name: "CNN Project",
       featured: true,
       category: "Applied AI / vision",

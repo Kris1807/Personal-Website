@@ -797,6 +797,33 @@ a { color: inherit; }
 .exhibit-tags span { padding: 0.28rem 0.6rem; background: #70563670; border-radius: 0.22rem; font-size: 0.875rem; }
 .exhibit-links { display: flex; flex-wrap: wrap; gap: 0.55rem; margin-top: 1rem; }
 .recording-note { color: var(--quiet); font-size: 0.92rem; }
+.exhibit-recording figcaption { margin-bottom: 0.55rem; color: var(--accent); font-weight: 650; }
+.exhibit-video-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  margin-bottom: 0.55rem;
+}
+.exhibit-video-speed {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--quiet);
+  font-size: 0.875rem;
+}
+.exhibit-video-speed select { background: #261d16; }
+.exhibit-video-controls button:disabled { opacity: 0.54; cursor: default; }
+.exhibit-recording video {
+  display: block;
+  width: 100%;
+  max-height: 52dvh;
+  aspect-ratio: 16 / 9;
+  border: 1px solid var(--line);
+  border-radius: 0.25rem;
+  background: #150f0a;
+  object-fit: contain;
+}
 
 .guestbook-panel { margin-top: 0.8rem; }
 .guestbook-panel [dir="auto"] { overflow-wrap: anywhere; }

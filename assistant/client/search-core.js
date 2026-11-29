@@ -29,7 +29,7 @@ const FOLLOW_UP_PATTERN = /^(which|what|when|and|how about|what about|באיזו
 const AMBIGUOUS_PROJECT = /\b(which|what|the) project\b|\babout the project\b|איזה פרויקט|על הפרויקט/i;
 const PROJECT_QUALIFIERS = /ai|machine learning|ml|full.?stack|film|cinema|patient|health|roster|swim|document|cnn|website|בינה מלאכותית|למידת מכונה|פול.?סטאק|קולנוע|מטופל|שחייה|מסמכ|אתר/i;
 const AMBIGUOUS_TECHNOLOGIES = /\b(what|which) (technologies|technology|tech stack|stack) (did|does|has)?\s*(he|kris|kristian|you)?\s*(use|used)?\b|באילו טכנולוגיות (הוא|כריס|אתה)?\s*(השתמש)?/i;
-const TECHNOLOGY_QUALIFIERS = /python|java|javascript|typescript|react|next|django|database|postgres|supabase|git|film|cinema|cooldawgs|roster|patient|docompare|cnn|medgemma|שפת|תכנות|מסד|ריאקט|גיט|פילם|קולנוע|חיישן/i;
+const TECHNOLOGY_QUALIFIERS = /python|java|javascript|typescript|react|next|django|database|postgres|supabase|git|film|cinema|cooldawgs|roster|patient|cnn|medgemma|שפת|תכנות|מסד|ריאקט|גיט|פילם|קולנוע|חיישן/i;
 
 export function normalizeSearchText(value) {
   return String(value ?? "")

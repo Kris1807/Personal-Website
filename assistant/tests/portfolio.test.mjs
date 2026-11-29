@@ -81,6 +81,7 @@ describe("portfolio landing page", () => {
     expect(window.document.querySelectorAll("#landing-projects .project-feature, #landing-projects .project-secondary-card").length).toBe(
       window.resume.projects.length
     );
+    expect(window.document.getElementById("landing-projects").textContent).not.toMatch(/DoCompare/i);
 
     const homeLink = window.document.querySelector('.site-nav-link[data-nav-key="home"]');
     const projectsLink = window.document.querySelector('.site-nav-link[href="#portfolio-projects"]');

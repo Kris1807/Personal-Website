@@ -3,6 +3,7 @@ import { createCamera, element, renderScene } from "./scene.js";
 import { createTouchPad } from "./touch-pad.js";
 import { mountGuestbook } from "./guestbook.js";
 import { bindMuseumMusic } from "./music.js";
+import { createExhibitVideo } from "./exhibit-video.js";
 import { museumSkyTime, startSkyClock } from "./sky.js";
 
 const rooms = createRooms(globalThis.resume);
@@ -98,6 +99,7 @@ function openExhibit(index) {
   if (photos.length) dialogContent.append(createPhotoDisplay(photos));
 
   if (exhibit.description) dialogContent.append(element("p", "", exhibit.description));
+  if (exhibit.recording) dialogContent.append(createExhibitVideo(exhibit.recording));
 
   if (exhibit.sections?.length) {
     const details = element("dl", "exhibit-details");
@@ -143,6 +145,11 @@ function openExhibit(index) {
 }
 
 dialog.addEventListener("close", () => {
+  for (const video of dialogContent.querySelectorAll("video")) {
+    video.pause();
+    video.removeAttribute("src");
+    video.load();
+  }
   closeGuestbook?.();
   closeGuestbook = null;
   if (dialogReturn?.isConnected) dialogReturn.focus({ preventScroll: true });
