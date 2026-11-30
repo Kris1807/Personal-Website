@@ -100,6 +100,13 @@ function openExhibit(index) {
 
   if (exhibit.description) dialogContent.append(element("p", "", exhibit.description));
   if (exhibit.recording) dialogContent.append(createExhibitVideo(exhibit.recording));
+  if (exhibit.recordingRequest) {
+    const notice = element("p", "recording-note", "The demo video is ready. ");
+    const email = element("a", "", "Email me for a copy.");
+    email.href = exhibit.recordingRequest.url;
+    notice.append(email);
+    dialogContent.append(notice);
+  }
 
   if (exhibit.sections?.length) {
     const details = element("dl", "exhibit-details");
@@ -117,10 +124,6 @@ function openExhibit(index) {
     const tags = element("div", "exhibit-tags");
     tags.append(...exhibit.tags.map((tag) => element("span", "", tag)));
     dialogContent.append(tags);
-  }
-
-  if (exhibit.awaitingRecording) {
-    dialogContent.append(element("p", "recording-note", "The recorded walkthrough will be added here."));
   }
 
   if (exhibit.links?.length) {

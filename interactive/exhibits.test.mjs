@@ -47,6 +47,14 @@ describe("museum collection", () => {
     }
   });
 
+  it("offers the Roster Lab demo by email without exposing a video", () => {
+    const [roster, ...otherProjects] = rooms.projects.exhibits;
+    const email = resume.contact.find(({ url }) => url.startsWith("mailto:"));
+    expect(roster.recording).toBeUndefined();
+    expect(roster.recordingRequest?.url).toBe(`${email.url}?subject=Roster%20Lab%20demo%20request`);
+    expect(otherProjects.every(({ recordingRequest }) => !recordingRequest)).toBe(true);
+  });
+
   it("hangs every exhibit with a matching index and keeps the large collections spread across three walls", () => {
     const camera = document.createElement("div");
     for (const [roomId, room] of Object.entries(rooms)) {

@@ -5,8 +5,9 @@ const projectRecordings = new Map([
   ["Patient Record App", { title: "Patient Record App walkthrough", src: "assets/museum/patient-record-app-demo.mp4" }],
 ]);
 
-function projectExhibits(projects) {
+function projectExhibits(projects, contact) {
   const priority = ["Roster Lab App", "CNN Project", "Patient Record App"];
+  const email = contact.find(({ url }) => url.startsWith("mailto:"));
   const rank = (item) => priority.includes(item.name) ? priority.indexOf(item.name) : priority.length;
   return [...projects].sort((a, b) => rank(a) - rank(b)).map((item) => ({
     title: item.name === "Cinema Ticketing Website" ? "Film-Hub" : item.name,
@@ -21,8 +22,10 @@ function projectExhibits(projects) {
     facts: item.decisions || item.highlights,
     tags: item.stack,
     links: [...(item.links || []), cvLink("projects", "Portfolio case studies")],
-    awaitingRecording: item.name === priority[0],
     recording: projectRecordings.get(item.name),
+    recordingRequest: item.name === priority[0] && email
+      ? { url: `${email.url}?subject=${encodeURIComponent("Roster Lab demo request")}` }
+      : undefined,
   }));
 }
 
@@ -179,7 +182,7 @@ export function createRooms(resume) {
     projects: {
       title: "Projects", description: "Explore the systems I built and the problems they solve.", tone: "#8b928c",
       frameText: true,
-      exhibits: projectExhibits(resume.projects),
+      exhibits: projectExhibits(resume.projects, resume.contact),
     },
     skills: {
       title: "Skills & Experience", description: "See where I put my tools and skills to work.", tone: "#9b8c7c",
